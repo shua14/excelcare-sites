@@ -1,0 +1,55 @@
+---
+import { asset } from '../lib/content';
+
+interface Props {
+  title: string;
+  cmsLogo: string;
+  starsImage: string;
+}
+
+const { title, cmsLogo, starsImage } = Astro.props;
+---
+
+<section class="cms-rating section">
+  <div class="container cms-inner">
+    <div class="cms-badge">
+      <img src={asset(cmsLogo)} alt="CMS Logo" width="80" height="80" />
+      <img src={asset(starsImage)} alt="CMS 5 Stars" class="stars" width="160" height="32" />
+    </div>
+    <h2>{title}</h2>
+  </div>
+</section>
+
+<style>
+  .cms-rating {
+    background: var(--color-white);
+    padding: 2.5rem 0;
+    border-bottom: 1px solid var(--color-border);
+  }
+
+  .cms-inner {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 2rem;
+    flex-wrap: wrap;
+    text-align: center;
+  }
+
+  .cms-badge {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+  }
+
+  .stars {
+    height: 32px;
+    width: auto;
+  }
+
+  .cms-inner h2 {
+    font-size: 1.25rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+</style>

@@ -1,0 +1,29 @@
+---
+import ContactForm from './ContactForm.astro';
+import ContactSidebar from './ContactSidebar.astro';
+import { getContent } from '../lib/content';
+
+const content = getContent();
+const block = content.contactBlock;
+---
+
+<section class="get-in-touch section section--light" id="get-in-touch">
+  <div class="container">
+    <h2 class="section-title">{block.title}</h2>
+    <div class="grid-2 contact-grid">
+      <ContactForm />
+      <ContactSidebar title={block.sidebarTitle} text={block.sidebarText} />
+    </div>
+  </div>
+</section>
+
+<style>
+  .section-title {
+    text-align: center;
+    margin-bottom: 2.5rem;
+  }
+
+  .contact-grid {
+    align-items: start;
+  }
+</style>

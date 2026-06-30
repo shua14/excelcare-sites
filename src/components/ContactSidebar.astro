@@ -1,0 +1,80 @@
+---
+import { getSite } from '../lib/content';
+
+interface Props {
+  title: string;
+  text: string;
+}
+
+const { title, text } = Astro.props;
+const site = getSite();
+---
+
+<aside class="contact-sidebar">
+  <h3>{title}</h3>
+  <p>{text}</p>
+  <div class="contact-details">
+    <div class="detail">
+      <span class="detail-label">Tel</span>
+      <a href={site.phoneHref}>{site.phone}</a>
+    </div>
+    <div class="detail">
+      <span class="detail-label">Address</span>
+      <address>
+        {site.name}<br />
+        {site.address.line1}<br />
+        {site.address.city}, {site.address.state} {site.address.zip}
+      </address>
+    </div>
+  </div>
+</aside>
+
+<style>
+  .contact-sidebar {
+    background: var(--color-primary);
+    color: var(--color-white);
+    padding: 2rem;
+    border-radius: 12px;
+  }
+
+  .contact-sidebar h3 {
+    color: var(--color-white);
+    margin-bottom: 0.75rem;
+  }
+
+  .contact-sidebar > p {
+    font-size: 0.9375rem;
+    opacity: 0.9;
+    margin-bottom: 1.5rem;
+  }
+
+  .contact-details {
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+  }
+
+  .detail-label {
+    display: block;
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--color-secondary);
+    margin-bottom: 0.25rem;
+    font-weight: 600;
+  }
+
+  .contact-sidebar a {
+    color: var(--color-white);
+    font-weight: 500;
+  }
+
+  .contact-sidebar a:hover {
+    color: var(--color-secondary);
+  }
+
+  address {
+    font-style: normal;
+    line-height: 1.6;
+  }
+</style>

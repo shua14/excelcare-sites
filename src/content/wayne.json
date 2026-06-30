@@ -1,0 +1,319 @@
+{
+  "meta": {
+    "title": "Excelcare at Wayne",
+    "description": "Find community and healing at Excelcare Wayne Post-Acute Rehabilitation and Nursing Center."
+  },
+  "nav": [
+    { "label": "Home", "href": "/" },
+    { "label": "About", "href": "/about-us/" },
+    { "label": "Careers", "href": "/join-our-team/" },
+    { "label": "Services", "href": "/services/" },
+    { "label": "News & Reviews", "href": "/news-and-reviews/" },
+    {
+      "label": "Covid-19",
+      "href": "#",
+      "children": [
+        { "label": "Daily Updates", "href": "/covid-19-updates/" },
+        { "label": "Outbreak Plan", "href": "/outbreak-plan/" }
+      ]
+    },
+    { "label": "Contact Us", "href": "/contact-us/" }
+  ],
+  "footer": {
+    "about": "Excelcare at Wayne is an independently owned and operated healthcare center that is licensed to use the Excelcare name and receive non-healthcare related services. All healthcare-related services are provided solely by Excelcare at Wayne.",
+    "disclaimer": "Excelcare at Wayne is an independently owned and operated healthcare center that is licensed to use the Excelcare name and receive non-healthcare related services. All healthcare-related services are provided solely by Excelcare at Wayne.",
+    "copyright": "Copyright © 2026 Excelcare at Wayne. All rights reserved."
+  },
+  "globalCta": {
+    "title": "Have questions? We're always here",
+    "text": "Choosing the right care for your parent or loved one can be a daunting task, and we're here to answer any questions you have. Call us today to speak to our friendly and knowledgeable team.",
+    "button": "Talk to Us",
+    "href": "/contact-us/"
+  },
+  "contactBlock": {
+    "title": "Get In Touch",
+    "sidebarTitle": "Contact Information",
+    "sidebarText": "Questions about your care options or our campus? We're here to help."
+  },
+  "home": {
+    "hero": {
+      "eyebrow": "Excelcare at Wayne",
+      "title": "Built with your well-being in mind",
+      "subtitle": "Find community and healing at Excelcare Wayne Post-Acute Rehabilitation and Nursing Center.",
+      "cta": "Plan Your Visit",
+      "ctaHref": "/contact-us/",
+      "image": "hero-bg.jpg"
+    },
+    "cmsRating": {
+      "title": "Medicare CMS Rating",
+      "cmsLogo": "CMSlogo.png",
+      "starsImage": "stars.png"
+    },
+    "welcome": {
+      "eyebrow": "Welcome Home",
+      "title": "Beautifully appointed living for your loved one.",
+      "text": "Welcome to Excelcare Wayne, a charming and welcoming haven set on seven magnificently landscaped acres in Wayne, New Jersey. Our 120-bed facility brings together premium amenities and the latest in nursing and rehabilitation services to provide residents with a full continuum of care.",
+      "image": "welcomeHome_pic.png"
+    },
+    "approach": {
+      "eyebrow": "Our Approach",
+      "title": "Care that feels like home",
+      "cta": "View Services",
+      "ctaHref": "/services/",
+      "pillars": [
+        {
+          "title": "Just Like Home",
+          "text": "At Excelcare Wayne, we know that every detail matters when it comes to where you live. Our campus is designed to make you feel right at home, from updated suites to spacious community gathering spots."
+        },
+        {
+          "title": "Dedicated Staff",
+          "text": "You are never just a number. The physicians and staff at Excelcare work with patients and their families to create comprehensive, personalized care plans."
+        },
+        {
+          "title": "Holistic Healing",
+          "text": "Treatment is just the beginning. Our facility offers plenty of opportunities for residents to meet their emotional and social needs through organized activities and community events."
+        }
+      ]
+    },
+    "cjr": {
+      "eyebrow": "Specialized Program",
+      "title": "Comprehensive Care for Joint Replacement (CJR) Model",
+      "text": "At Excelcare at Wayne, we provide top-quality, coordinated care for Medicare patients undergoing hip, knee, and ankle replacements through the Comprehensive Care for Joint Replacement (CJR) Model. This initiative ensures seamless care from surgery to recovery, improving quality and reducing complications.",
+      "commitmentTitle": "Our Commitment",
+      "commitmentText": "Under the guidance of Dr. Jean Bachar, our lead Physiatrist, we are enhancing our physical therapy department to better serve patients undergoing joint replacements. Dr. Bachar, who has extensive experience in musculoskeletal and regenerative medicine, collaborates with hospitals, physicians, and post-acute care providers to deliver personalized recovery plans. These plans, including physical therapy and at-home rehabilitation, prioritize patient choice and effective outcomes. Dr. Bachar's leadership ensures that our physical therapy department is equipped to provide exceptional care and support for every patient's recovery journey.",
+      "image": "JBachar-1.jpg"
+    },
+    "renovations": {
+      "title": "Renovations On the Way",
+      "images": [
+        "Reno1.png", "Reno2.png", "Reno3.png", "Reno4.png",
+        "Reno5.png", "Reno6.png", "Reno7.png", "Reno8.png",
+        "Reno9.png", "Reno10.png", "Reno11.png", "Reno12.png",
+        "Reno13.png", "Reno14.png"
+      ]
+    }
+  },
+  "about": {
+    "hero": "Thank You for trusting us with your care",
+    "title": "About Us",
+    "paragraphs": [
+      "From the moment you enter our doors, you're family. We foster collaboration and communication through a comprehensive and holistic approach to care.",
+      "You can count on us to provide the warm and comfortable atmosphere necessary for growth and healing. We look forward to welcoming you home."
+    ],
+    "cta": "View Services",
+    "ctaHref": "/services/"
+  },
+  "services": {
+    "hero": "Our Services",
+    "rehab": {
+      "eyebrow": "Short-Term Care",
+      "title": "Short-Term Rehabilitation",
+      "intro": "In our spacious therapy wing, residents have access to state-of-the-art rehabilitation practices and skilled nursing services—all available seven days a week. Our Rehabilitation Team provides optimized treatment plans for:",
+      "items": [
+        "Joint Replacement",
+        "Speech Therapy",
+        "Post Stroke",
+        "Occupational Therapy",
+        "Physical Therapy",
+        "Cardiac and Respiratory Recovery",
+        "Fractures/Multiple Trauma"
+      ],
+      "note": "We are available 24 hours, 7 days a week for admissions directly from Emergency Room or Home."
+    },
+    "clinical": {
+      "eyebrow": "Expert care, always",
+      "title": "Clinical Capabilities",
+      "intro": "Our professional nursing service provides clinical expertise and programs such as (Including but not limited to):",
+      "general": [
+        "Contact",
+        "Hospice/Palliative Care",
+        "Bariatric Care",
+        "Pain Management",
+        "Nutritional Service",
+        "Respite Care"
+      ],
+      "categories": [
+        {
+          "name": "Neuro",
+          "items": ["CVA/Stroke Recovery", "Dementia", "MS/Multiple Sclerosis", "Parkinsons", "Epilepsy", "Encephalopathy", "Spinal Cord Injury"]
+        },
+        {
+          "name": "Cardiac",
+          "items": ["CHF", "MI/Myocardial Infarction", "Stent/Valve Replacement", "Post CABG Recovery", "A-Fib/Atrial Fibrillation", "Milrinone/Primacor Drip"]
+        },
+        {
+          "name": "Pulmonary",
+          "items": ["COPD", "PNEUMONIA", "Oxygen Dependent Respiratory Care", "Chest Tube Management", "Pulmonary Embolism Recovery", "Tracheostomy Care", "Long COVID Syndrome"]
+        },
+        {
+          "name": "Nephrology",
+          "items": ["End Stage Renal Disease", "HD/Hemodialysis"]
+        },
+        {
+          "name": "Hematology",
+          "items": ["Anemia/Blood Disorders", "Blood Transfusions"]
+        },
+        {
+          "name": "Endocrine",
+          "items": ["Diabetes/Insulin Management", "Hyper/Hypothyroidism", "Cushing's Syndrome"]
+        },
+        {
+          "name": "Intravenous",
+          "items": ["IV Hydration", "TPN/PPN", "Antibiotics"]
+        },
+        {
+          "name": "Wound Care",
+          "items": ["Wound Care Nurse and Onsite Physicians", "Debridement's and Bedside procedures"]
+        }
+      ]
+    }
+  },
+  "careers": {
+    "hero": "Work with Us",
+    "intro": "Thank you for your interest in Excelcare Wayne. Please check below for available job opportunities and send your application by filling out the Job Application Form.",
+    "title": "Job Opportunities"
+  },
+  "news": {
+    "hero": "News & Reviews",
+    "calendar": {
+      "title": "February 2025 Activities Calendar",
+      "image": "calendar.jpg"
+    },
+    "reviewsTitle": "See More Reviews"
+  },
+  "contact": {
+    "hero": "Connect with Us",
+    "intro": "Thank you for your interest in Excelcare Wayne. To connect with our team and schedule a tour, please fill out the form below."
+  },
+  "covid": {
+    "hero": "Covid-19 Daily Updates",
+    "gateTitle": "Please sign in to view Covid updates",
+    "placeholder": "Daily COVID-19 updates are available to authorized staff and family members. Please enter the access password to continue."
+  },
+  "outbreak": {
+    "hero": "Outbreak Plan",
+    "sections": [
+      {
+        "title": "Purpose",
+        "paragraphs": [
+          "To develop a comprehensive response plan to address a community-wide infectious disease outbreak such as pandemic influenza and/or Covid-19 in order to protect residents, families, and staff from harm resulting from exposure to an emergent infectious disease while in the facility."
+        ]
+      },
+      {
+        "title": "General Preparedness",
+        "paragraphs": [
+          "This document will be used as a guide and will be modified according to local, state and federal health authority mandates at the time of an event. Local, state and federal agencies will be the source of latest information and provide the most up-to-date guidance on prevention, case definition, surveillance, treatment, and the facility's response related to the specific EID.",
+          "This outbreak plan will build on the existing Infection Prevention and Control Program; communication to residents, families and staff; general facility control measures; education; reporting; isolation and cohorting; management of admissions, transfers and readmissions; and staff management.",
+          "Clinical leadership will be vigilant and stay informed about EID around the world. They will keep administrative leadership briefed, as needed, on potential risk of new infections in our geographic location through changes in existing organisms, immigration, tourism and other circumstances.",
+          "The facility will develop plans with their vendors for re-supply of food, medications, sanitization supplies, and PPE in the event of disruption to normal business.",
+          "The facility will regularly train staff and practice EID response plan through drills and exercises as part of the facility's emergency preparedness training."
+        ]
+      },
+      {
+        "title": "Identification of EID in the Community",
+        "paragraphs": [
+          "Once notified by the local, state, or federal agency that EID is likely to, or already has, spread to the facility's community, the facility will activate specific surveillance and screening as instructed by NJDOH / CDC.",
+          "The facility's Infection Preventionist (IP) will research specific signs, symptoms, incubation period, route of infection, risk of exposure and recommendations for skilled nursing facility as provided by CDC, OSHA, NJDOH, LDOH.",
+          "The facility will review and revise internal policies and procedures, stock up on medications, cleaning agents and personal protective equipment in collaboration with the medical director, infectious disease consultant, administrator, director of nursing, infection preventionist, local and state agencies.",
+          "Facility will educate staff on the exposure risk, symptoms, and prevention of the EID. Re-education will be provided on basic infection prevention and control, hand hygiene, cough etiquette, use of PPE, isolation and employee sick leave policy.",
+          "Facility will provide residents and families with education about the EID and the facility's response strategy at a level appropriate to their interest.",
+          "Facility will brief contractors on the facility's policies and procedures related to minimizing exposure risk to residents.",
+          "Facility will post signs regarding hand hygiene, cough etiquette, restriction of entry to sick individuals, and other preventive strategies relevant to the route of infection.",
+          "To ensure staff and new residents are not at risk for spreading the EID into the facility, screening for exposure risk and signs and symptoms surveillance may be done prior to admission of a new resident or new staff."
+        ]
+      },
+      {
+        "title": "Suspected case of EID in the facility",
+        "paragraphs": [
+          "The facility will place any resident who exhibits symptoms of EID in an isolation room and follow appropriate transmission-based precaution.",
+          "Notify local department of health.",
+          "Under guidance of local health authority, arrange a transfer of suspected infectious person to the appropriate hospital as soon as possible.",
+          "Keep the numbers of staff entering the isolation room to a minimum. Allow only trained staff to enter the room and utilize the appropriate PPE.",
+          "Conduct controlled activities such as management of infectious waste, terminal cleaning of isolation room, contact tracing of exposed individuals, surveillance, monitoring through a line listing of additional cases in collaboration with the LDOH.",
+          "Implement isolation protocol in the facility such as transmission-based precaution, cohorting, cancellation of communal dining and group activities, visitation restriction, staff screening, universal source control.",
+          "Activate quarantine intervention for residents and/or staff with suspected exposure as directed by local and state health agency."
+        ]
+      },
+      {
+        "title": "Employer Consideration",
+        "paragraphs": [
+          "Management will consider OSHA, CMS, state licensure, Equal Employment Opportunity Commission (EEOC), American Disability Act (ADA) and other state and federal law in determining the precautions that will be taken to protect its residents and employees.",
+          "Management will take into consideration: the degree of frailty of residents in the facility; likelihood of infectious disease being transmitted to residents and employees; method of spread of the disease; precautions which can be taken to prevent the spread of the infectious disease; other relevant factors.",
+          "Management will apply whatever action is taken uniformly to all staff in like circumstances.",
+          "Management will permit employees to return to work when criteria is met."
+        ]
+      },
+      {
+        "title": "Outbreak Plan Specific for Covid-19",
+        "subsections": [
+          {
+            "title": "Communication",
+            "paragraphs": [
+              "Report any confirmed or suspected outbreak to Local Health Department.",
+              "Facility will communicate and coordinate with NJDOH, DOH, OEM, NJHA during EID such as Covid-19 outbreak, Township Office of Emergency Management.",
+              "Facility will notify resident's representative and staff through mass email/text messaging, website posting, and/or mailing of letters by 5pm the next calendar day following the subsequent occurrence of either: each time a single confirmed infection of COVID-19 is identified or whenever three or more residents or staff members with new-onset of respiratory symptoms occur within 72 hours of each other.",
+              "Facility will provide virtual communication (phone, video calls, face time) with residents, families and resident's representative, in the event of visitation restriction due to an outbreak of infectious disease or in the event of an emergency."
+            ]
+          },
+          {
+            "title": "Reporting",
+            "paragraphs": [
+              "Complete line listing for residents / staff.",
+              "Submit line listing to DOH per instruction.",
+              "Facility will regularly evaluate personal protective equipment (PPE) and report level to corresponding agency.",
+              "Facility will continue to report testing data through the CDC National Healthcare Safety Network (NHSN) Covid-19 Module.",
+              "Facility will complete NJDOH Novisurvey Questionnaire for outbreak updates."
+            ]
+          },
+          {
+            "title": "Admission, Transfer and Readmission",
+            "paragraphs": [
+              "When transferring resident to another facility / hospital, transporting company will be informed of the Transmission Based Precaution in place as well the as receiving facility.",
+              "New admissions and readmission will be monitored for signs of COVID-19 for 14 days and will be antigen tested day 1, 3, 5, 10, and 14."
+            ]
+          },
+          {
+            "title": "Infection Prevention and Control Measures",
+            "paragraphs": [
+              "The facility will ensure sufficient supply of hand hygiene resources in the facility.",
+              "The facility will educate staff on infection prevention practices, control measures for COVID-19.",
+              "The facility will implement universal source control by providing facemasks to all persons in the facility.",
+              "The facility will evaluate all persons entering the facility for signs of COVID-19. Temperature checks will be done at entry point daily.",
+              "Active screening for residents for fever and other COVID-19 symptoms will be performed on every shift.",
+              "The facility will implement Standard and Transmission-Based Precaution including use of a N95 mask in affected units.",
+              "The facility will promote the use of telemedicine to reduce Covid-19 exposure to staff and residents.",
+              "The facility will establish testing capacity to identify SARS-CoV2 through antigen or PCR testing."
+            ]
+          },
+          {
+            "title": "Resident Management / Cohorting",
+            "paragraphs": [
+              "Facility will create cohort groups following the most up-to-date Cohorting Guidance from the NJ-DOH.",
+              "In the event staffing cannot be designated specifically in the COVID-19-unit, staff will work from clean unit to COVID unit.",
+              "Staff will use COVID-19 recommended PPE: consisting of a respirator, eye shield and gloves when entering resident rooms.",
+              "Laboratory confirmed COVID-19 positive residents will be relocated to designated cohort, with doors closed.",
+              "Facility will adhere to the CDC guideline for the discontinuation of Transmission-Based Precaution."
+            ]
+          },
+          {
+            "title": "Education",
+            "paragraphs": [
+              "The facility will continue to provide education, training and updates to its staff, residents and family members to help them understand the implications of, and basic prevention and control measures for, COVID-19."
+            ]
+          },
+          {
+            "title": "Staff Management",
+            "paragraphs": [
+              "All residents will be provided a mask and instructed to cover their nose and mouth when around others, as tolerated.",
+              "The facility will mandate use of universal facemask (source control) for staff while in the facility in addition to active screening of asymptomatic staff.",
+              "Staff will be screened by logging their temperature and respiratory symptom checklist at the start of their shift.",
+              "Any staff member exhibiting symptoms consistent with COVID-19 will be asked to put on a mask and leave the facility.",
+              "The facility will educate and reinforce sick leave policies, including not reporting to work when sick.",
+              "The facility has a documented staffing contingency in the event of a staffing shortage brought about by a new outbreak of COVID-19 or any other infectious disease."
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

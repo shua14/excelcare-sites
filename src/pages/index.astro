@@ -1,0 +1,33 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import HeroBanner from '../components/HeroBanner.astro';
+import CmsRatingBadge from '../components/CmsRatingBadge.astro';
+import SplitImageText from '../components/SplitImageText.astro';
+import ValuePillarGrid from '../components/ValuePillarGrid.astro';
+import CjrSection from '../components/CjrSection.astro';
+import ImageCarousel from '../components/ImageCarousel.astro';
+import { getContent } from '../lib/content';
+
+const content = getContent();
+const home = content.home;
+---
+
+<BaseLayout>
+  <HeroBanner {...home.hero} />
+  <CmsRatingBadge {...home.cmsRating} />
+  <SplitImageText
+    eyebrow={home.welcome.eyebrow}
+    title={home.welcome.title}
+    text={home.welcome.text}
+    image={home.welcome.image}
+  />
+  <ValuePillarGrid
+    eyebrow={home.approach.eyebrow}
+    title={home.approach.title}
+    pillars={home.approach.pillars}
+    cta={home.approach.cta}
+    ctaHref={home.approach.ctaHref}
+  />
+  <CjrSection {...home.cjr} />
+  <ImageCarousel title={home.renovations.title} images={home.renovations.images} />
+</BaseLayout>

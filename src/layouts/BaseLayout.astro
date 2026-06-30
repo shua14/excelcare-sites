@@ -1,0 +1,46 @@
+---
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import GlobalCTA from '../components/GlobalCTA.astro';
+import GetInTouch from '../components/GetInTouch.astro';
+import '../styles/norwood-theme.css';
+import { getContent, getSite } from '../lib/content';
+
+interface Props {
+  title?: string;
+  description?: string;
+  showContact?: boolean;
+}
+
+const { title, description, showContact = true } = Astro.props;
+const content = getContent();
+const site = getSite();
+const pageTitle = title ? `${title} | ${site.name}` : `${content.meta.title} | ${site.tagline}`;
+const pageDescription = description ?? content.meta.description;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content={pageDescription} />
+    <link rel="icon" type="image/png" href={`${site.assetBase}/favicon.png`} />
+    <title>{pageTitle}</title>
+  </head>
+  <body>
+    <Header />
+    <main>
+      <slot />
+      {showContact && <GetInTouch />}
+      <GlobalCTA />
+    </main>
+    <Footer />
+  </body>
+</html>
+
+<style is:global>
+  main {
+    min-height: 60vh;
+  }
+</style>

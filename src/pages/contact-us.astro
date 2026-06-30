@@ -1,0 +1,33 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageLayout from '../layouts/PageLayout.astro';
+import ContactForm from '../components/ContactForm.astro';
+import ContactSidebar from '../components/ContactSidebar.astro';
+import { getContent } from '../lib/content';
+
+const content = getContent();
+const contact = content.contact;
+const block = content.contactBlock;
+---
+
+<BaseLayout title="Contact Us" showContact={false}>
+  <PageLayout title={contact.hero}>
+    <p class="intro">{contact.intro}</p>
+    <div class="grid-2 contact-grid">
+      <ContactForm />
+      <ContactSidebar title={block.sidebarTitle} text={block.sidebarText} />
+    </div>
+  </PageLayout>
+</BaseLayout>
+
+<style>
+  .intro {
+    color: var(--color-muted);
+    margin-bottom: 2rem;
+    max-width: 720px;
+  }
+
+  .contact-grid {
+    align-items: start;
+  }
+</style>

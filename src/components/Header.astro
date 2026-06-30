@@ -1,0 +1,305 @@
+---
+import { getContent, getSite } from '../lib/content';
+
+const content = getContent();
+const site = getSite();
+---
+
+<header class="site-header" id="site-header">
+  <div class="container header-inner">
+    <a href="/" class="logo-link">
+      <img src={`${site.assetBase}/logo.png`} alt={site.name} class="logo" width="1276" height="276" />
+    </a>
+
+    <nav class="desktop-nav" aria-label="Main navigation">
+      <ul class="nav-list">
+        {content.nav.map((item) => (
+          <li class:list={['nav-item', { 'has-dropdown': item.children }]}>
+            {item.children ? (
+              <>
+                <button class="nav-link nav-link--dropdown" aria-expanded="false" aria-haspopup="true">
+                  {item.label}
+                </button>
+                <ul class="dropdown">
+                  {item.children.map((child) => (
+                    <li><a href={child.href}>{child.label}</a></li>
+                  ))}
+                </ul>
+              </>
+            ) : (
+              <a href={item.href} class="nav-link">{item.label}</a>
+            )}
+          </li>
+        ))}
+      </ul>
+    </nav>
+
+    <a href={site.phoneHref} class="btn btn--primary header-phone">{site.phone}</a>
+
+    <button class="mobile-toggle" id="mobile-toggle" aria-label="Open menu" aria-expanded="false">
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+  </div>
+
+  <div class="mobile-nav" id="mobile-nav" aria-hidden="true">
+    <nav aria-label="Mobile navigation">
+      <ul>
+        {content.nav.map((item) => (
+          <li>
+            {item.children ? (
+              <>
+                <span class="mobile-nav-label">{item.label}</span>
+                <ul class="mobile-subnav">
+                  {item.children.map((child) => (
+                    <li><a href={child.href}>{child.label}</a></li>
+                  ))}
+                </ul>
+              </>
+            ) : (
+              <a href={item.href}>{item.label}</a>
+            )}
+          </li>
+        ))}
+        <li><a href={site.phoneHref} class="mobile-phone">{site.phone}</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<script>
+  const header = document.getElementById('site-header');
+  const toggle = document.getElementById('mobile-toggle');
+  const mobileNav = document.getElementById('mobile-nav');
+
+  const onScroll = () => {
+    if (!header) return;
+    header.classList.toggle('site-header--scrolled', window.scrollY > 50);
+  };
+
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+
+  toggle?.addEventListener('click', () => {
+    const open = toggle.getAttribute('aria-expanded') === 'true';
+    toggle.setAttribute('aria-expanded', String(!open));
+    mobileNav?.setAttribute('aria-hidden', String(open));
+    document.body.classList.toggle('nav-open', !open);
+  });
+
+  document.querySelectorAll('.nav-link--dropdown').forEach((btn) => {
+    btn.addEventListener('click', (e) => {
+      const parent = (e.currentTarget as HTMLElement).closest('.has-dropdown');
+      parent?.classList.toggle('open');
+    });
+  });
+</script>
+
+<style>
+  .site-header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 1000;
+    height: var(--header-height);
+    background: transparent;
+    box-shadow: none;
+    transition: background 0.3s, box-shadow 0.3s;
+  }
+
+  .site-header--scrolled {
+    background: #062B53;
+    box-shadow: var(--shadow-sm);
+  }
+
+  .nav-link,
+  .nav-link--dropdown {
+    color: var(--color-white);
+  }
+
+  .nav-link:hover,
+  .nav-link--dropdown:hover {
+    color: var(--color-secondary);
+  }
+
+  .header-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 100%;
+    gap: 1rem;
+  }
+
+  .logo-link {
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+  }
+
+  .logo {
+    height: 48px;
+    width: auto;
+    display: block;
+  }
+
+  .desktop-nav {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+  }
+
+  .nav-list {
+    display: flex;
+    align-items: center;
+    gap: 0;
+  }
+
+  .nav-link {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.5rem 0.625rem;
+    font-size: 0.9375rem;
+    font-weight: 500;
+    line-height: 1.2;
+    white-space: nowrap;
+    background: none;
+    border: none;
+    cursor: pointer;
+    font-family: inherit;
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+
+  .has-dropdown {
+    position: relative;
+  }
+
+  .dropdown {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    min-width: 200px;
+    background: var(--color-white);
+    border-radius: 8px;
+    box-shadow: var(--shadow-md);
+    padding: 0.5rem 0;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(8px);
+    transition: all 0.2s;
+  }
+
+  .has-dropdown:hover .dropdown,
+  .has-dropdown.open .dropdown {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+  }
+
+  .dropdown a {
+    display: block;
+    padding: 0.625rem 1.25rem;
+    font-size: 0.875rem;
+    color: var(--color-body);
+  }
+
+  .dropdown a:hover {
+    background: var(--color-light);
+    color: var(--color-secondary);
+  }
+
+  .header-phone {
+    flex-shrink: 0;
+    white-space: nowrap;
+    font-size: 0.875rem;
+    padding: 0.625rem 1.25rem;
+  }
+
+  .mobile-toggle {
+    display: none;
+    flex-direction: column;
+    gap: 5px;
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 0.5rem;
+  }
+
+  .mobile-toggle span {
+    display: block;
+    width: 24px;
+    height: 2px;
+    background: var(--color-white);
+    transition: transform 0.3s;
+  }
+
+  .mobile-nav {
+    display: none;
+    position: fixed;
+    top: var(--header-height);
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: var(--color-white);
+    padding: 1.5rem;
+    overflow-y: auto;
+    transform: translateX(100%);
+    transition: transform 0.3s;
+  }
+
+  .mobile-nav ul {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+  }
+
+  .mobile-nav a,
+  .mobile-nav-label {
+    display: block;
+    padding: 0.875rem 0;
+    font-size: 1.0625rem;
+    font-weight: 500;
+    color: var(--color-primary);
+    border-bottom: 1px solid var(--color-border);
+  }
+
+  .mobile-nav-label {
+    font-weight: 600;
+    color: var(--color-secondary);
+    border-bottom: none;
+    padding-bottom: 0.25rem;
+  }
+
+  .mobile-subnav a {
+    padding-left: 1rem;
+    font-size: 0.9375rem;
+    font-weight: 400;
+  }
+
+  .mobile-phone {
+    color: var(--color-secondary) !important;
+    font-weight: 600 !important;
+    margin-top: 1rem;
+  }
+
+  :global(body.nav-open) .mobile-nav {
+    transform: translateX(0);
+  }
+
+  @media (max-width: 1100px) {
+    .desktop-nav,
+    .header-phone {
+      display: none;
+    }
+
+    .mobile-toggle {
+      display: flex;
+    }
+
+    .mobile-nav {
+      display: block;
+    }
+  }
+</style>

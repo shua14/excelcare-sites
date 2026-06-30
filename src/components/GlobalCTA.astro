@@ -1,0 +1,45 @@
+---
+import { getContent } from '../lib/content';
+
+const content = getContent();
+const cta = content.globalCta;
+---
+
+<section class="global-cta section">
+  <div class="container global-cta-inner">
+    <div class="global-cta-text">
+      <h2>{cta.title}</h2>
+      <p>{cta.text}</p>
+    </div>
+    <a href={cta.href} class="btn btn--primary">{cta.button}</a>
+  </div>
+</section>
+
+<style>
+  .global-cta {
+    background: var(--color-light);
+  }
+
+  .global-cta-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 2rem;
+  }
+
+  .global-cta-text h2 {
+    margin-bottom: 0.75rem;
+  }
+
+  .global-cta-text p {
+    max-width: 560px;
+    color: var(--color-muted);
+  }
+
+  @media (max-width: 768px) {
+    .global-cta-inner {
+      flex-direction: column;
+      text-align: center;
+    }
+  }
+</style>

@@ -1,0 +1,156 @@
+---
+import { asset } from '../lib/content';
+
+interface Props {
+  title: string;
+  images: string[];
+}
+
+const { title, images } = Astro.props;
+const carouselId = `carousel-${Math.random().toString(36).slice(2, 8)}`;
+---
+
+<section class="renovations section">
+  <div class="container">
+    <h2 class="text-center">{title}</h2>
+    <div class="carousel" id={carouselId}>
+      <button class="carousel-btn carousel-btn--prev" aria-label="Previous image" data-carousel={carouselId} data-dir="-1">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M15 18l-6-6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      </button>
+      <div class="carousel-track-wrapper">
+        <div class="carousel-track">
+          {images.map((img, i) => (
+            <div class="carousel-slide">
+              <img src={asset(img)} alt={`Renovation photo ${i + 1}`} loading="lazy" />
+            </div>
+          ))}
+        </div>
+      </div>
+      <button class="carousel-btn carousel-btn--next" aria-label="Next image" data-carousel={carouselId} data-dir="1">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M9 18l6-6-6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      </button>
+    </div>
+    <div class="carousel-dots" data-dots={carouselId}>
+      {images.map((_, i) => (
+        <button class="dot" aria-label={`Go to slide ${i + 1}`} data-index={i} data-carousel={carouselId}></button>
+      ))}
+    </div>
+  </div>
+</section>
+
+<script>
+  document.querySelectorAll('.carousel').forEach((carousel) => {
+    const id = carousel.id;
+    const track = carousel.querySelector('.carousel-track') as HTMLElement;
+    const slides = carousel.querySelectorAll('.carousel-slide');
+    const dots = document.querySelectorAll(`[data-dots="${id}"] .dot`);
+    let current = 0;
+    const total = slides.length;
+
+    const goTo = (index: number) => {
+      current = ((index % total) + total) % total;
+      track.style.transform = `translateX(-${current * 100}%)`;
+      dots.forEach((dot, i) => dot.classList.toggle('active', i === current));
+    };
+
+    document.querySelectorAll(`[data-carousel="${id}"]`).forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const dir = parseInt((btn as HTMLElement).dataset.dir || '0');
+        const idx = (btn as HTMLElement).dataset.index;
+        if (idx !== undefined) goTo(parseInt(idx));
+        else goTo(current + dir);
+      });
+    });
+
+    goTo(0);
+    setInterval(() => goTo(current + 1), 5000);
+  });
+</script>
+
+<style>
+  .renovations h2 {
+    margin-bottom: 2.5rem;
+  }
+
+  .carousel {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+  }
+
+  .carousel-track-wrapper {
+    flex: 1;
+    overflow: hidden;
+    border-radius: 12px;
+  }
+
+  .carousel-track {
+    display: flex;
+    transition: transform 0.5s ease;
+  }
+
+  .carousel-slide {
+    min-width: 100%;
+    flex-shrink: 0;
+  }
+
+  .carousel-slide img {
+    width: 100%;
+    height: 420px;
+    object-fit: cover;
+    border-radius: 12px;
+  }
+
+  .carousel-btn {
+    flex-shrink: 0;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    border: 2px solid var(--color-primary);
+    background: var(--color-white);
+    color: var(--color-primary);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s;
+  }
+
+  .carousel-btn:hover {
+    background: var(--color-primary);
+    color: var(--color-white);
+  }
+
+  .carousel-dots {
+    display: flex;
+    justify-content: center;
+    gap: 0.5rem;
+    margin-top: 1.25rem;
+  }
+
+  .dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    border: none;
+    background: var(--color-border);
+    cursor: pointer;
+    padding: 0;
+    transition: background 0.2s;
+  }
+
+  .dot.active {
+    background: var(--color-secondary);
+  }
+
+  @media (max-width: 768px) {
+    .carousel-btn {
+      display: none;
+    }
+
+    .carousel-slide img {
+      height: 260px;
+    }
+  }
+</style>

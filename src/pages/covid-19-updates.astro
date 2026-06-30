@@ -1,0 +1,20 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageLayout from '../layouts/PageLayout.astro';
+import PasswordGate from '../components/PasswordGate.astro';
+import { getContent, getSite } from '../lib/content';
+
+const content = getContent();
+const covid = content.covid;
+const site = getSite();
+---
+
+<BaseLayout title="Covid-19 Daily Updates">
+  <PageLayout title={covid.hero}>
+    <PasswordGate
+      title={covid.gateTitle}
+      placeholder={covid.placeholder}
+      password={site.covidPassword}
+    />
+  </PageLayout>
+</BaseLayout>

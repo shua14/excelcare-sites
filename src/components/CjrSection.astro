@@ -1,0 +1,55 @@
+---
+import { asset } from '../lib/content';
+
+interface Props {
+  eyebrow?: string;
+  title: string;
+  text: string;
+  commitmentTitle: string;
+  commitmentText: string;
+  image: string;
+}
+
+const { eyebrow, title, text, commitmentTitle, commitmentText, image } = Astro.props;
+---
+
+<section class="cjr section">
+  <div class="container">
+    <div class="grid-2">
+      <div class="cjr-content">
+        {eyebrow && <p class="eyebrow">{eyebrow}</p>}
+        <h2>{title}</h2>
+        <p>{text}</p>
+        <h3>{commitmentTitle}</h3>
+        <p>{commitmentText}</p>
+      </div>
+      <div class="cjr-image">
+        <img src={asset(image)} alt="Dr. Jean Bachar" loading="lazy" />
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .cjr-content h2 {
+    margin-bottom: 1rem;
+  }
+
+  .cjr-content h3 {
+    margin: 1.5rem 0 0.75rem;
+    font-size: 1.25rem;
+  }
+
+  .cjr-content p {
+    color: var(--color-muted);
+    margin-bottom: 0.75rem;
+  }
+
+  .cjr-image img {
+    border-radius: 12px;
+    box-shadow: var(--shadow-md);
+    width: 100%;
+    object-fit: cover;
+    aspect-ratio: 3/4;
+  }
+</style>

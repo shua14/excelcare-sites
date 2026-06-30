@@ -1,0 +1,60 @@
+---
+import { asset } from '../lib/content';
+
+interface Props {
+  eyebrow?: string;
+  title: string;
+  text: string;
+  image: string;
+  reverse?: boolean;
+  cta?: string;
+  ctaHref?: string;
+}
+
+const { eyebrow, title, text, image, reverse = false, cta, ctaHref } = Astro.props;
+---
+
+<section class="split-section section">
+  <div class="container">
+    <div class:list={['grid-2 split-grid', { 'split-grid--reverse': reverse }]}>
+      <div class="split-image">
+        <img src={asset(image)} alt={title} loading="lazy" />
+      </div>
+      <div class="split-content">
+        {eyebrow && <p class="eyebrow">{eyebrow}</p>}
+        <h2>{title}</h2>
+        <p>{text}</p>
+        {cta && ctaHref && (
+          <a href={ctaHref} class="btn btn--outline-dark">{cta}</a>
+        )}
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .split-grid--reverse {
+    direction: rtl;
+  }
+
+  .split-grid--reverse > * {
+    direction: ltr;
+  }
+
+  .split-image img {
+    border-radius: 12px;
+    box-shadow: var(--shadow-md);
+    width: 100%;
+    object-fit: cover;
+    aspect-ratio: 4/3;
+  }
+
+  .split-content h2 {
+    margin-bottom: 1rem;
+  }
+
+  .split-content p {
+    margin-bottom: 1.5rem;
+    color: var(--color-muted);
+  }
+</style>

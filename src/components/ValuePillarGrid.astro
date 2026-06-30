@@ -1,0 +1,66 @@
+---
+interface Props {
+  eyebrow?: string;
+  title: string;
+  pillars: { title: string; text: string }[];
+  cta?: string;
+  ctaHref?: string;
+}
+
+const { eyebrow, title, pillars, cta, ctaHref } = Astro.props;
+---
+
+<section class="pillars section section--light">
+  <div class="container">
+    <div class="pillars-header text-center">
+      {eyebrow && <p class="eyebrow">{eyebrow}</p>}
+      <h2>{title}</h2>
+    </div>
+    <div class="grid-3 pillars-grid">
+      {pillars.map((pillar) => (
+        <div class="pillar-card">
+          <h4>{pillar.title}</h4>
+          <p>{pillar.text}</p>
+        </div>
+      ))}
+    </div>
+    {cta && ctaHref && (
+      <div class="pillars-cta text-center">
+        <a href={ctaHref} class="btn btn--primary">{cta}</a>
+      </div>
+    )}
+  </div>
+</section>
+
+<style>
+  .pillars-header {
+    margin-bottom: 3rem;
+  }
+
+  .pillar-card {
+    background: var(--color-white);
+    padding: 2rem;
+    border-radius: 12px;
+    box-shadow: var(--shadow-sm);
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+
+  .pillar-card:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-md);
+  }
+
+  .pillar-card h4 {
+    margin-bottom: 0.75rem;
+    font-size: 1.25rem;
+  }
+
+  .pillar-card p {
+    color: var(--color-muted);
+    font-size: 0.9375rem;
+  }
+
+  .pillars-cta {
+    margin-top: 2.5rem;
+  }
+</style>

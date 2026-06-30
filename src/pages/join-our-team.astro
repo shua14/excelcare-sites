@@ -1,0 +1,29 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageLayout from '../layouts/PageLayout.astro';
+import ApploiEmbed from '../components/ApploiEmbed.astro';
+import { getContent } from '../lib/content';
+
+const content = getContent();
+const careers = content.careers;
+---
+
+<BaseLayout title="Careers">
+  <PageLayout title={careers.hero}>
+    <p class="intro">{careers.intro}</p>
+    <h2>{careers.title}</h2>
+    <ApploiEmbed />
+  </PageLayout>
+</BaseLayout>
+
+<style>
+  .intro {
+    color: var(--color-muted);
+    margin-bottom: 2rem;
+    max-width: 720px;
+  }
+
+  h2 {
+    margin-bottom: 0.5rem;
+  }
+</style>

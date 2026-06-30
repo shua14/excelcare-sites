@@ -1,0 +1,35 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageLayout from '../layouts/PageLayout.astro';
+import SocialEmbeds from '../components/SocialEmbeds.astro';
+import { asset, getContent } from '../lib/content';
+
+const content = getContent();
+const news = content.news;
+---
+
+<BaseLayout title="News & Reviews">
+  <PageLayout title={news.hero}>
+    <section class="calendar-section">
+      <h2>{news.calendar.title}</h2>
+      <img src={asset(news.calendar.image)} alt={news.calendar.title} class="calendar-img" loading="lazy" />
+    </section>
+    <SocialEmbeds reviewsTitle={news.reviewsTitle} />
+  </PageLayout>
+</BaseLayout>
+
+<style>
+  .calendar-section {
+    margin-bottom: 3rem;
+  }
+
+  .calendar-section h2 {
+    margin-bottom: 1.5rem;
+  }
+
+  .calendar-img {
+    max-width: 100%;
+    border-radius: 12px;
+    box-shadow: var(--shadow-md);
+  }
+</style>

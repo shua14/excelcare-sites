@@ -1,0 +1,37 @@
+---
+import { getSite } from '../lib/content';
+
+const site = getSite();
+---
+
+<div class="apploi-embed">
+  <script src={site.apploiUrl} is:inline></script>
+  <noscript>
+    <p class="apploi-fallback">
+      <a href={site.apploiUrl} target="_blank" rel="noopener noreferrer" class="btn btn--primary">
+        View Job Opportunities
+      </a>
+    </p>
+  </noscript>
+</div>
+
+<style>
+  .apploi-embed {
+    margin-top: 2rem;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: var(--shadow-sm);
+    background: var(--color-white);
+    padding: 1.5rem;
+  }
+
+  .apploi-embed :global(.apploi-drop-down) {
+    justify-content: center;
+    width: 100%;
+  }
+
+  .apploi-fallback {
+    padding: 2rem;
+    text-align: center;
+  }
+</style>
